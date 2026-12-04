@@ -1,3 +1,4 @@
+import { BRAND_LOGO_SRC } from "@/config/brand";
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -48,7 +49,10 @@ export const Header = () => {
         {/* Logo */}
         <Link to="/" className="flex items-center gap-2.5 group flex-shrink-0">
           <img
-            src="/afrisic-logo.png"
+            src={BRAND_LOGO_SRC}
+            width={36}
+            height={36}
+            decoding="async"
             alt="Afrisinc"
             className="w-9 h-9 rounded-xl object-cover transition-transform duration-300 group-hover:scale-105"
           />
@@ -153,7 +157,7 @@ export const Header = () => {
 
             {/* Bottom row */}
             <div className="mt-8 pt-6 border-t border-background/10 flex items-center justify-between gap-4">
-              <ThemeToggle />
+              <ThemeToggle variant="inline" />
               {user && token ? (
                 <Button
                   variant="default"

@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { BrandAssetPicker } from "@/components/dashboard/BrandAssetPicker";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
@@ -56,15 +57,14 @@ export function BrandPhotoSets({ group }: { group: AccountGroup }) {
             <div className="grid grid-cols-4 gap-2 sm:grid-cols-6">
               {assets.map((asset) => (
                 <div key={asset.id} className="group relative">
-                  <img
+                  <SmartImage
                     src={asset.images[0]?.url}
                     alt={asset.name}
                     title={`${asset.name} · ${asset.images.length} photo${
                       asset.images.length === 1 ? "" : "s"
                     }`}
-                    loading="lazy"
                     className={cn(
-                      "aspect-square w-full rounded-md border border-border object-cover",
+                      "aspect-square w-full rounded-md border border-border",
                       !asset.approved && "opacity-50",
                     )}
                   />

@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { useState } from "react";
 import {
   BookOpen,
@@ -68,11 +69,11 @@ function LibraryCard({
       onTitleClick={onOpen}
       media={
         item.image ? (
-          <img
+          <SmartImage
             src={item.image}
             alt=""
-            loading="lazy"
-            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+            className="h-full w-full"
+            imgClassName="transition-[opacity,transform] group-hover:scale-[1.03]"
           />
         ) : (
           <span className="flex h-full w-full items-center justify-center bg-inset">

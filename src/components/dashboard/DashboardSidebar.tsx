@@ -1,3 +1,4 @@
+import { BRAND_LOGO_SRC } from "@/config/brand";
 import { Link, useLocation } from "react-router-dom";
 import {
   Sidebar,
@@ -130,7 +131,10 @@ export const DashboardSidebar = () => {
           )}
         >
           <img
-            src="/afrisic-logo.png"
+            src={BRAND_LOGO_SRC}
+            width={40}
+            height={40}
+            decoding="async"
             alt=""
             className={cn(
               "flex-shrink-0 object-contain transition-all duration-200",

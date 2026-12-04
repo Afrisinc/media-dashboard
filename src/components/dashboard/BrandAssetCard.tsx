@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { EditBrandAssetDialog } from "@/components/dashboard/EditBrandAssetDialog";
 import { MediaLightbox } from "@/components/dashboard/MediaLightbox";
 import { Badge } from "@/components/ui/badge";
@@ -69,11 +70,10 @@ export function BrandAssetCard({ asset }: { asset: BrandAsset }) {
           className="h-14 w-14 flex-shrink-0 overflow-hidden rounded-lg border border-border bg-inset transition-opacity hover:opacity-80"
         >
           {urls[0] && (
-            <img
+            <SmartImage
               src={urls[0]}
               alt={asset.name}
-              loading="lazy"
-              className="h-full w-full object-cover"
+              className="h-full w-full"
             />
           )}
         </button>
@@ -176,12 +176,11 @@ export function BrandAssetCard({ asset }: { asset: BrandAsset }) {
               aria-label={`Open ${image.reference}`}
               className="block aspect-square w-full overflow-hidden rounded-md border border-border transition-opacity hover:opacity-80"
             >
-              <img
+              <SmartImage
                 src={image.url}
                 alt={image.reference}
                 title={image.reference}
-                loading="lazy"
-                className="h-full w-full object-cover"
+                className="h-full w-full"
               />
             </button>
             <button

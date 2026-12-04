@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { useState } from "react";
 import { AgentControlCard } from "@/components/dashboard/AgentControlCard";
 import { MediaLightbox } from "@/components/dashboard/MediaLightbox";
@@ -113,10 +114,10 @@ function DraftRow({
           aria-label={`Open the frames for ${draft.topic}`}
           className="h-12 w-12 flex-shrink-0 overflow-hidden rounded-md bg-muted transition-opacity hover:opacity-80"
         >
-          <img
+          <SmartImage
             src={draft.slideUrls[0]}
             alt=""
-            className="h-full w-full object-cover"
+            className="h-full w-full"
           />
         </button>
       ) : (

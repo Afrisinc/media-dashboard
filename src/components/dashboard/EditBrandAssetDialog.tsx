@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { useEffect, useId, useRef, useState } from "react";
 import { Loader2, X } from "lucide-react";
 import { PhotoDropzone } from "@/components/dashboard/PhotoDropzone";
@@ -189,12 +190,11 @@ export function EditBrandAssetDialog({
                     removeImage.variables?.imageId === image.id;
                   return (
                     <li key={image.id} className="group relative">
-                      <img
+                      <SmartImage
                         src={image.url}
                         alt={image.reference}
                         title={`${image.reference} · used ${image.usageCount}x`}
-                        loading="lazy"
-                        className="aspect-square w-full rounded-md border border-border object-cover"
+                        className="aspect-square w-full rounded-md border border-border"
                       />
                       <button
                         type="button"

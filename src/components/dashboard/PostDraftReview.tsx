@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -109,11 +110,10 @@ export function PostDraftReview({ draft }: Props) {
                     : "h-40 w-40 shrink-0 rounded-md border object-cover hover:opacity-80 transition-opacity cursor-pointer"
                 }
               >
-                <img
+                <SmartImage
                   src={url}
                   alt={`${draft.topic} — frame ${index + 1}`}
-                  loading="lazy"
-                  className="w-full h-full object-cover rounded-md"
+                  className="h-full w-full rounded-md"
                 />
               </button>
             ))}

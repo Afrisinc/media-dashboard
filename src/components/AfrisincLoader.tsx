@@ -1,3 +1,4 @@
+import { BRAND_LOGO_SRC } from "@/config/brand";
 import { cn } from "@/lib/utils";
 
 interface AfrisincLoaderProps {
@@ -27,7 +28,10 @@ export function AfrisincLoader({
         {/* Logo */}
         <div className="animate-logo-pulse">
           <img
-            src="/afrisic-logo.png"
+            src={BRAND_LOGO_SRC}
+            width={64}
+            height={64}
+            decoding="async"
             alt="Afrisinc"
             className="w-16 h-16 rounded-2xl object-contain shadow-lg shadow-primary/25"
           />

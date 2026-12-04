@@ -25,37 +25,26 @@ jobs:
           username: ${{ secrets.GHCR_OWNER }} # org name, e.g., afrisinc
           password: ${{ secrets.GHCR_TOKEN }} # your PAT
 
-      # Step 3: Build Docker image
-      - name: Build Docker image
-        run: |
-          docker build \
-            -t ghcr.io/${{ secrets.GHCR_OWNER }}/media-dashboard:qa .
+      # Step 3: Set up Docker Buildx
+      - name: Set up Docker Buildx
+        uses: docker/setup-buildx-action@v3
 
-      # Step 4: Push Docker image to GHCR
-      - name: Push Docker image
-        run: |
-          docker push ghcr.io/${{ secrets.GHCR_OWNER }}/media-dashboard:qa
-
-      # Step 5: SSH deploy to VPS
-      - name: Deploy to VPS
-        uses: appleboy/ssh-action@master
+      # Step 4: Generate image tags
+      - name: Docker metadata
+        id: meta
+        uses: docker/metadata-action@v5
         with:
-          host: ${{ secrets.VPS_HOST }}
-          username: ${{ secrets.VPS_USER }}
-          key: ${{ secrets.VPS_SSH_KEY }}
-          port: 22
-          timeout: 30s
-          command_timeout: 10m
+          images: |
+            ghcr.io/${{ secrets.GHCR_OWNER }}/media-dashboard
+          tags: |
+            type=raw,value=qa
+            type=sha,prefix=qa-sha-
 
-          # 🔐 PASS DEPLOY CREDS TO VPS
-          envs: DEPLOY_GHCR_USERNAME,DEPLOY_GHCR_TOKEN
-          script: |
-            set -e
-            APP_PATH="${{ secrets.VPS_APP_PATH }}/media-dashboard/qa"
-            cd $APP_PATH
-
-            echo "$DEPLOY_GHCR_TOKEN" | docker login ghcr.io -u "$DEPLOY_GHCR_USERNAME" --password-stdin
-
-            docker compose pull
-            docker compose up -d
-            docker image prune -af
+      # Step 5: Build and push Docker image
+      - name: Build and push Docker image
+        uses: docker/build-push-action@v5
+        with:
+          context: .
+          push: true
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

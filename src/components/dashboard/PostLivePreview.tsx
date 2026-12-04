@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { cn } from "@/lib/utils";
 import { MediaFrame } from "./MediaFrame";
 import {
@@ -96,10 +97,10 @@ export const PostLivePreview = ({
         <div className="flex items-center gap-2">
           <div className="w-7 h-7 rounded-full bg-primary/10 overflow-hidden shrink-0">
             {accountAvatar ? (
-              <img
+              <SmartImage
                 src={accountAvatar}
                 alt=""
-                className="w-full h-full object-cover"
+                className="h-full w-full bg-transparent"
               />
             ) : null}
           </div>

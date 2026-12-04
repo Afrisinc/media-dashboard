@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { useBrandAssets } from "@/hooks/useBrandAssets";
@@ -122,12 +123,11 @@ export function BrandAssetPicker({
                   : "border-transparent hover:border-border-4",
               )}
             >
-              <img
+              <SmartImage
                 src={asset.images[0]?.url}
                 alt={asset.name}
-                loading="lazy"
                 className={cn(
-                  "h-full w-full object-cover transition-opacity",
+                  "h-full w-full transition-opacity",
                   !isChosen && "opacity-70 group-hover:opacity-100",
                 )}
               />

@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -729,11 +730,11 @@ const SocialMediaPostForm = () => {
                             }}
                             className="relative flex-shrink-0 group"
                           >
-                            <img
+                            <SmartImage
                               src={url}
                               alt={`Slide ${idx + 1}`}
                               className={cn(
-                                "w-16 h-16 object-cover rounded-md cursor-grab active:cursor-grabbing border-2 transition-all",
+                                "h-16 w-16 rounded-md cursor-grab active:cursor-grabbing border-2 transition-all",
                                 idx === currentImageIdx
                                   ? "border-primary shadow-lg"
                                   : "border-border/50 hover:border-border group-hover:shadow-md",

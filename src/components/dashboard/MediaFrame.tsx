@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { cn } from "@/lib/utils";
 import { Maximize2 } from "lucide-react";
 import type { ReactNode } from "react";
@@ -27,13 +28,14 @@ export const MediaFrame = ({
       src={src}
       alt=""
       aria-hidden="true"
+      loading="lazy"
       className="absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-40"
     />
-    <img
+    <SmartImage
       src={src}
       alt={alt}
-      className="relative w-full h-full object-contain"
-      loading="lazy"
+      className="h-full w-full bg-transparent"
+      imgClassName="object-contain"
     />
     {onExpand && (
       <button

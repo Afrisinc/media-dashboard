@@ -1,3 +1,4 @@
+import { SmartImage } from "@/components/ui/smart-image";
 import { useEffect, useState } from "react";
 import {
   Dialog,
@@ -352,10 +353,10 @@ export const EditPostDialog = ({ post, onClose }: EditPostDialogProps) => {
                               className="shrink-0 rounded hover:opacity-80 transition-opacity focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                               aria-label={`Open image ${idx + 1} full size`}
                             >
-                              <img
+                              <SmartImage
                                 src={url}
                                 alt={`Media ${idx + 1}`}
-                                className="w-12 h-12 rounded object-cover cursor-zoom-in"
+                                className="h-12 w-12 cursor-zoom-in rounded"
                               />
                             </button>
                             <span className="text-xs text-muted-foreground truncate flex-1">
@@ -478,10 +479,10 @@ export const EditPostDialog = ({ post, onClose }: EditPostDialogProps) => {
                         className="group w-full h-full relative cursor-zoom-in focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         aria-label="Open preview full size"
                       >
-                        <img
+                        <SmartImage
                           src={currentMedia}
                           alt="Preview"
-                          className="w-full h-full object-cover"
+                          className="h-full w-full"
                         />
                         <span className="absolute inset-0 flex items-center justify-center bg-overlay/40 opacity-0 group-hover:opacity-100 group-focus-visible:opacity-100 transition-opacity">
                           <ZoomIn className="w-6 h-6 text-background" />
